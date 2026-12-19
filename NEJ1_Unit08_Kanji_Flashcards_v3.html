@@ -1,0 +1,513 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>NEJ 1 · Unit 8 · Kanji Flashcards</title>
+<meta name="claude:search" content="Flashcard Kanji tiếng Nhật cho Unit 8 (わたしの家族) giáo trình NEJ 1, 23 chữ Kanji: 会 社 学 校 高 行 来 国 外 語 気 兄 姉 弟 妹 前 立 名 仕 事 銀 明 元. Lật thẻ Kanji sang cách đọc và nghĩa hoặc Hiragana sang Kanji, xem cách nhớ từng chữ, làm trắc nghiệm và tra danh sách. Giao diện thẻ lật xanh navy.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Giữ nguyên mẫu NEJ2_Unit16_Kanji_Flashcards_v1: thẻ giấy kẻ dòng, mặt sau màu mực, 4 chế độ.
+   Thêm: dòng gợi ý ngữ cảnh ở mặt trước (từ có nhiều cách đọc). */
+:root{
+  --paper:#EEF1EC; --surface:#FBFCF9; --ink:#1F3A5F; --ink-soft:#5A6B80;
+  --line:#D3DACF; --known:#4F7A35; --known-bg:#E3EDDA; --learn:#8E3B5E; --learn-bg:#F3E2EA;
+  --card-back:#1F3A5F; --card-back-ink:#F4F7FB; --accent:#B5862A;
+  --jp:"Noto Sans JP","Hiragino Kaku Gothic ProN","Yu Gothic","Meiryo",sans-serif;
+  --vn:"Noto Sans",Roboto,"Segoe UI",Arial,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --paper:#141A22; --surface:#1C2430; --ink:#DCE5F0; --ink-soft:#93A3B6;
+    --line:#2C3746; --known:#9CC77E; --known-bg:#24331C; --learn:#E39BBB; --learn-bg:#3A2230;
+    --card-back:#C9D8EA; --card-back-ink:#14202E; --accent:#E2B860; color-scheme:dark;
+  }
+}
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--paper);color:var(--ink);font-family:var(--vn);line-height:1.5;-webkit-font-smoothing:antialiased;font-size:15px}
+.wrap{max-width:720px;margin:0 auto;padding-block:28px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:20px}
+.eyebrow{font-family:var(--jp);font-size:.8rem;font-weight:500;letter-spacing:.04em;color:var(--accent);margin:0 0 4px}
+h1{font-family:var(--jp);font-weight:700;font-size:clamp(1.4rem,4vw,1.9rem);margin:0;text-wrap:balance}
+h1 small{display:block;font-family:var(--vn);font-weight:500;font-size:.88rem;color:var(--ink-soft);margin-top:2px}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--learn);outline-offset:2px}
+.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:18px}
+.seg{display:inline-flex;flex-wrap:wrap;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:3px}
+.seg button{border:0;background:none;padding:7px 14px;border-radius:999px;font-weight:500;font-size:.9rem;color:var(--ink-soft)}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.chip{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:7px 14px;font-size:.9rem;font-weight:500}
+.chip[aria-pressed="true"]{background:var(--learn-bg);border-color:var(--learn);color:var(--learn)}
+select.chip{color:var(--ink);font-family:var(--vn);max-width:100%}
+.legend{font-size:.78rem;color:var(--ink-soft);margin:-8px 2px 14px}
+.legend b{color:var(--accent)}
+
+/* Flashcard */
+.progress{display:flex;justify-content:space-between;font-size:.86rem;color:var(--ink-soft);margin:4px 2px 8px;font-variant-numeric:tabular-nums}
+.track{height:4px;background:var(--line);border-radius:4px;overflow:hidden;margin-bottom:16px}
+.track i{display:block;height:100%;background:var(--ink);transition:width .25s}
+.scene{perspective:1200px}
+.card{position:relative;width:100%;max-width:100%;aspect-ratio:16/10;min-height:360px;border:0;padding:0;background:none;transform-style:preserve-3d;transition:transform .5s cubic-bezier(.3,.7,.3,1)}
+.card.flipped{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;border-radius:20px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:40px 20px 34px;backface-visibility:hidden;-webkit-backface-visibility:hidden;text-align:center}
+.front{background:var(--surface);border:1px solid var(--line);
+  background-image:linear-gradient(var(--line) 1px,transparent 1px);background-size:100% 44px;background-position:0 22px}
+.back{background:var(--card-back);color:var(--card-back-ink);transform:rotateY(180deg);gap:4px}
+.big{font-size:clamp(2.2rem,9vw,3.6rem);line-height:1.25;padding:0 10px;word-break:break-word}
+.front .big,.front .phr{background:var(--surface)}
+.front .big.vn{font-size:clamp(1.3rem,5vw,2rem);max-width:30ch}
+.phr{font-family:var(--vn);font-weight:500;font-size:clamp(.9rem,3.2vw,1.05rem);padding:2px 10px;color:var(--ink-soft)}
+.jp{font-family:var(--jp);font-weight:500}
+.vn{font-family:var(--vn);font-weight:600}
+.star{font-family:var(--vn);font-size:.5em;vertical-align:super;color:var(--accent);margin-right:2px}
+.b-read{font-family:var(--jp);font-weight:500;font-size:clamp(1.5rem,6vw,2.3rem);line-height:1.25}
+.b-word{font-family:var(--jp);font-weight:500;font-size:clamp(2rem,8vw,3rem);line-height:1.25}
+.b-hv{font-size:.88rem;font-weight:700;letter-spacing:.08em;opacity:.78}
+.b-vn{font-size:clamp(1.05rem,3.6vw,1.3rem);font-weight:600;max-width:32ch}
+.b-note{font-size:.8rem;opacity:.8;max-width:44ch}
+.face .sub{position:absolute;bottom:12px;left:16px;right:16px;font-size:.82rem;opacity:.72}
+.focus{position:absolute;top:14px;left:16px;font-size:.82rem;font-weight:500;color:var(--ink-soft);font-family:var(--jp)}
+.back .focus{color:var(--card-back-ink);opacity:.7}
+.tag{position:absolute;top:14px;right:16px;font-size:.76rem;font-weight:600;padding:3px 10px;border-radius:999px;background:var(--known-bg);color:var(--known)}
+.src{position:absolute;bottom:12px;right:16px;font-size:.72rem;font-weight:600;letter-spacing:.02em;opacity:.75}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:16px}
+.round{width:52px;height:52px;flex:none;border-radius:50%;border:1px solid var(--line);background:var(--surface);font-size:1.3rem;display:grid;place-items:center}
+.marks{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.mk{border-radius:12px;padding:11px 16px;font-weight:600;font-size:.9rem;border:1.5px solid}
+.mk.learn{border-color:var(--learn);color:var(--learn);background:var(--learn-bg)}
+.mk.known{border-color:var(--known);color:var(--known);background:var(--known-bg)}
+.tools{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;align-items:center;margin-top:18px}
+.link{border:0;background:none;color:var(--ink-soft);font-size:.86rem;text-decoration:underline;text-underline-offset:3px;padding:6px 8px}
+.link.danger{color:var(--learn);font-weight:600}
+.hint{text-align:center;font-size:.78rem;color:var(--ink-soft);margin-top:6px}
+
+/* Quiz */
+.q-type{margin-bottom:12px}
+.q-prompt{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:28px 20px;text-align:center;margin-bottom:14px}
+.q-ask{font-size:.84rem;color:var(--ink-soft);margin:0 0 6px}
+.q-prompt .big{font-size:clamp(1.8rem,7vw,2.6rem);display:block}
+.q-prompt .big.vn{font-size:clamp(1.3rem,5vw,1.9rem)}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (max-width:480px){.opts{grid-template-columns:1fr}}
+.opt{border:1.5px solid var(--line);background:var(--surface);border-radius:14px;padding:14px;text-align:left;font-size:1.05rem;min-height:56px;display:flex;gap:10px;align-items:center;min-width:0}
+.opt span{min-width:0;word-break:break-word}
+.opt kbd{font-family:var(--vn);font-size:.74rem;border:1px solid var(--line);border-radius:6px;padding:1px 6px;color:var(--ink-soft)}
+.opt.right{border-color:var(--known);background:var(--known-bg);color:var(--known)}
+.opt.wrong{border-color:var(--learn);background:var(--learn-bg);color:var(--learn)}
+.q-explain{margin-top:12px;padding:12px 14px;border-radius:12px;background:var(--surface);border:1px dashed var(--line);font-size:.92rem}
+.q-explain .jp{font-size:1.1rem}
+.q-explain .mn{display:block;margin-top:4px;color:var(--ink-soft);font-size:.86rem}
+.q-foot{display:flex;justify-content:space-between;align-items:center;margin-top:14px;font-size:.9rem;color:var(--ink-soft);font-variant-numeric:tabular-nums}
+.primary{background:var(--ink);color:var(--paper);border:0;border-radius:12px;padding:11px 20px;font-weight:600}
+
+/* List */
+.search{width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;font-size:16px;margin-bottom:12px}
+.grp{margin-bottom:14px}
+.grp h2{font-family:var(--jp);font-size:.95rem;margin:0 0 6px 4px;color:var(--ink-soft);font-weight:500}
+.grp h2 b{color:var(--accent);font-size:1.15rem;font-weight:700;margin-right:8px;letter-spacing:.12em}
+.list{background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.kh{padding:10px 16px;background:var(--paper);border-top:1px solid var(--line);font-size:.84rem;color:var(--ink-soft)}
+.kh:first-child{border-top:0}
+.kh .k{font-family:var(--jp);font-size:1.3rem;color:var(--ink);font-weight:700;margin-right:8px;vertical-align:-2px}
+.kh .hv{font-weight:700;color:var(--accent);letter-spacing:.06em;margin-right:8px}
+.kh .yo{font-family:var(--jp)}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr) auto;gap:12px;align-items:center;padding:10px 16px;border-top:1px solid var(--line)}
+.row .w{display:flex;flex-direction:column;min-width:0}
+.row .w .jp{font-size:1.2rem;line-height:1.35}
+.row .w .rd{font-family:var(--jp);font-size:.85rem;color:var(--ink-soft)}
+.row .m{min-width:0}
+.row .m .vn{font-weight:400;display:block}
+.row .m .sr{display:block;font-size:.72rem;color:var(--ink-soft)}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--line)}
+.dot.k{background:var(--known)}
+.empty{padding:24px;text-align:center;color:var(--ink-soft)}
+.mcard{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:start;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:18px 20px;margin-bottom:12px}
+.mcard .mk-k{font-family:var(--jp);font-weight:500;font-size:clamp(3.4rem,12vw,4.6rem);line-height:1;width:1.25em;height:1.25em;display:grid;place-items:center;border-radius:14px;background:var(--paper);border:1px solid var(--line)}
+.mcard .mk-h{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:6px}
+.mcard .mk-hv{font-weight:700;letter-spacing:.08em;color:var(--accent);font-size:1.05rem}
+.mcard .mk-yo{font-family:var(--jp);font-size:.9rem;color:var(--ink-soft)}
+.pill{font-size:.74rem;font-weight:600;padding:2px 10px;border-radius:999px;background:var(--known-bg);color:var(--known)}
+.pill.tu{background:var(--learn-bg);color:var(--learn)}
+.mcard .mk-mn{font-size:1.08rem;line-height:1.55;margin:0 0 10px}
+.mcard .mk-ref{font-size:.76rem;color:var(--ink-soft);margin:0 0 10px}
+.mcard .mk-w{display:flex;flex-wrap:wrap;gap:6px}
+.mcard .mk-w>span{font-size:.86rem;border:1px solid var(--line);border-radius:10px;padding:4px 10px;background:var(--paper)}
+.mcard .mk-w .jp{font-size:1rem;margin-right:6px}
+.mcard .mk-w .star{font-size:.6em}
+.foot{font-size:.78rem;color:var(--ink-soft);text-align:center;margin-top:26px}
+@media (max-width:480px){.mcard{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.card,.track i{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <p class="eyebrow">NEJ 1 · ユニット8 · 漢字</p>
+      <h1>Unit 8 わたしの家族<small>Unit 8 · Gia đình tôi · <span id="totalK"></span> chữ Kanji (18 học đủ · 5 chỉ học từ) · <span id="total"></span> từ</small></h1>
+    </div>
+    <div class="seg" role="group" aria-label="Chế độ">
+      <button data-mode="cards" aria-pressed="true">Thẻ lật</button>
+      <button data-mode="memo" aria-pressed="false">Cách nhớ</button>
+      <button data-mode="quiz" aria-pressed="false">Trắc nghiệm</button>
+      <button data-mode="list" aria-pressed="false">Danh sách</button>
+    </div>
+  </header>
+
+  <div class="bar">
+    <select class="chip" id="grpSel" aria-label="Chọn nhóm Kanji"></select>
+    <button class="chip" id="onlyLearn" aria-pressed="false">Chỉ từ chưa thuộc</button>
+  </div>
+  <p class="legend"><b>*</b> Từ mở rộng ngoài từ vựng N5 — chỉ cần nhận biết. · <b>Chỉ học từ</b>: Kanji trên N5, học thuộc cả từ (cách đọc + nghĩa), có mẹo nhận mặt chữ.</p>
+
+  <section id="v-cards">
+    <div class="bar">
+      <div class="seg" role="group" aria-label="Mặt trước của thẻ">
+        <button data-dir="jv" aria-pressed="true">Kanji → Đọc, nghĩa</button>
+        <button data-dir="hk" aria-pressed="false">Hiragana → Kanji, nghĩa</button>
+      </div>
+    </div>
+    <div class="progress"><span id="pos"></span><span id="knownCount"></span></div>
+    <div class="track"><i id="bar"></i></div>
+    <div class="scene">
+      <button class="card" id="card" aria-label="Bấm để lật thẻ">
+        <div class="face front"><span class="focus" id="focusF"></span><span class="tag" id="tagF" hidden>Đã thuộc</span><span class="big" id="frontTxt"></span><span class="phr" id="frontPhr"></span><span class="sub">Bấm để lật</span></div>
+        <div class="face back"><span class="focus" id="focusB"></span><span id="backBox" style="display:flex;flex-direction:column;align-items:center;gap:8px"></span></div>
+      </button>
+    </div>
+    <div class="nav">
+      <button class="round" id="prev" aria-label="Thẻ trước">‹</button>
+      <div class="marks">
+        <button class="mk learn" id="mLearn">Chưa thuộc</button>
+        <button class="mk known" id="mKnown">Đã thuộc</button>
+      </div>
+      <button class="round" id="next" aria-label="Thẻ sau">›</button>
+    </div>
+    <div class="tools">
+      <button class="link" id="shuffle">Xáo trộn</button>
+      <button class="link" id="order">Về thứ tự gốc</button>
+      <button class="link" id="reset">Xóa đánh dấu</button>
+      <span id="resetConfirm" hidden><button class="link danger" id="resetYes">Xóa hết</button><button class="link" id="resetNo">Hủy</button></span>
+    </div>
+    <p class="hint">Phím tắt: Space lật thẻ · ← → chuyển thẻ · 1 chưa thuộc · 2 đã thuộc</p>
+  </section>
+
+  <section id="v-memo" hidden>
+    <div id="memo"></div>
+  </section>
+
+  <section id="v-quiz" hidden>
+    <div class="seg q-type" role="group" aria-label="Dạng câu hỏi">
+      <button data-qt="read" aria-pressed="true">Chọn cách đọc</button>
+      <button data-qt="mean" aria-pressed="false">Chọn nghĩa</button>
+      <button data-qt="kanji" aria-pressed="false">Chọn Kanji</button>
+    </div>
+    <div class="q-prompt"><p class="q-ask" id="qAsk"></p><span class="big" id="qTxt"></span></div>
+    <div class="opts" id="opts"></div>
+    <div class="q-explain" id="qExplain" hidden></div>
+    <div class="q-foot"><span id="score">Đúng 0 / 0</span><button class="primary" id="qNext" hidden>Câu tiếp</button></div>
+  </section>
+
+  <section id="v-list" hidden>
+    <input class="search" id="search" type="search" placeholder="Tìm theo Kanji, cách đọc, Hán Việt hoặc nghĩa">
+    <div id="list"></div>
+  </section>
+
+  <p class="foot">Nguồn: N5＿漢字リスト – sheet Unit 8 (Excel) · Từ vựng NEJ 1 Unit 8 (N5＿語彙リスト) · Cách nhớ và ví dụ: Chữ Hán Đơn Giản / I Love KANJI (Kanji Look and Learn) bài 1–10</p>
+</div>
+
+<script>
+/* Kanji | Hán Việt | loại (sau = Kanji N5, học đủ; tu = trên N5, chỉ học từ) | âm cần nhớ | cách nhớ | nguồn cách nhớ */
+const KRAW = `会|HỘI|sau|カイ ／ あ(う)|Hai (二) người GẶP nhau dưới một mái nhà (会)|-
+社|XÃ|sau|シャ|Quả táo đặt trên bàn thờ (ネ) cạnh đất (土) = đền thờ; nay dùng cho CÔNG TY|-
+学|HỌC|sau|ガク・ガッ ／ まな(ぶ)|Đứa trẻ (子) HỌC dưới mái trường có ba ô cửa sổ|-
+校|HIỆU|sau|コウ|Bố (父) đến TRƯỜNG đón tôi, cạnh trường có cái cây (木)|-
+高|CAO|sau|コウ ／ たか(い)|Tòa nhà có ngọn tháp CAO trên nóc (高)|-
+行|HÀNH|sau|コウ ／ い(く)|Ngã tư đường (行): đến đây phải chọn hướng để ĐI|-
+来|LAI|sau|ライ ／ き(ます)・く(る)|Tháng mười (十) ĐẾN thì lúa gạo (米) chín|-
+国|QUỐC|sau|コク・ゴク ／ くに|Vua (王) cầm viên ngọc cai trị ĐẤT NƯỚC trong khung biên giới (囗)|-
+外|NGOẠI|sau|ガイ ／ そと|外 trông như タ + ト (タバコ): muốn hút thuốc lá thì ra BÊN NGOÀI|-
+語|NGỮ|sau|ゴ|語 = 言 + 五 + 口: họ nói (言) được năm (五) thứ TIẾNG|-
+気|KHÍ|sau|キ|Thở mạnh ra, KHÍ (hơi) bay ra thành mấy luồng (気)|-
+兄|HUYNH|sau|キョウ ／ あに|兄 = 口 + 儿: ANH TRAI là người có cái miệng (口) to, đứng trên đôi chân (儿) dặn dò các em|-
+姉|TỈ|sau|あね|姉 = 女 + 市: CHỊ GÁI (女) dắt em đi chợ (市)|-
+弟|ĐỆ|sau|ダイ ／ おとうと|Cậu EM TRAI nghịch ngợm (丷 như hai cái sừng nhỏ) cầm cây cung (弓) đi chơi|-
+妹|MUỘI|sau|いもうと|妹 = 女 + 未: cô gái (女) chưa (未) lớn = EM GÁI|-
+前|TIỀN|sau|ゼン ／ まえ|TRƯỚC khi trăng (月) lên, cầm dao (刂) chuẩn bị bữa tối|-
+立|LẬP|sau|リツ ／ た(つ)|Một người dang tay ĐỨNG trên mặt đất (立)|-
+名|DANH|sau|メイ ／ な|Con chó TÊN là タロ: タ (夕) + ロ (口) = 名|-
+仕|SĨ|tu||仕 = 亻 + 士: người (亻) có học (士) đi LÀM VIỆC, phục vụ|-
+事|SỰ|tu||Bàn tay cầm cây bút ghi chép mọi SỰ VIỆC (事)|-
+銀|NGÂN|tu||BẠC (銀) là kim loại (金) nhưng không tốt bằng vàng|-
+明|MINH|tu||Mặt trời (日) và mặt trăng (月) cùng chiếu thì rất SÁNG|-
+元|NGUYÊN|tu||Hai (二) người chạy (儿) cùng nhau thì thấy khỏe hơn (元気)|-`;
+
+/* nhóm | Kanji | từ | cách đọc | nghĩa | gợi ý ngữ cảnh (hiện ở mặt trước khi từ có nhiều cách đọc) | (trống) | cách đọc nhiễu | nguồn | * = từ mở rộng */
+const RAW = `1|会|会います|あいます|gặp|||かいます,あいいます,えいます|-|
+1|会|会話|かいわ|hội thoại|||あいわ,かいはなし,がいわ|-|
+1|会|会社|かいしゃ|công ty|||あいしゃ,かいじゃ,かいさ|-|
+1|会|会社員|かいしゃいん|nhân viên công ty|||かいしゃにん,かいしゃいいん,あいしゃいん|-|
+1|社|社長|しゃちょう|giám đốc|||しゃなが,じゃちょう,しゃちょ|-|
+1|社|社会|しゃかい|xã hội|||しゃあい,じゃかい,やしろかい|-|
+1|社|旅行会社|りょこうがいしゃ|công ty du lịch|||りょうこうがいしゃ,りょこうあいしゃ,りょっこうがいしゃ|-|
+1|学|学びます|まなびます|học (tập)|||がくびます,まなべます,まねびます|-|
+1|学|学生|がくせい|học sinh, sinh viên|||がくしょう,がっせい,がくせ|-|
+1|学|大学院|だいがくいん|cao học, sau đại học|||だいがっいん,たいがくいん,だいがくえん|-|
+1|学|経済学|けいざいがく|kinh tế học|||けいさいがく,けいざいかく,けいざいまな|-|
+1|校|学校|がっこう|trường học|||がくこう,がこう,がっこ|-|
+1|校|高校生|こうこうせい|học sinh cấp 3|||こうこせい,たかこうせい,こうこうしょう|-|
+1|校|校長|こうちょう|hiệu trưởng|||こうなが,こちょう,ごうちょう|-|*
+1|高|高い|たかい|cao; đắt|||こうい,だかい,たかいい|-|
+1|高|高校|こうこう|trường cấp 3|||こうこ,たかこう,こうごう|-|
+1|高|最高|さいこう|tuyệt nhất, cao nhất|||さいたか,さいこ,さいごう|-|*
+1|行|行きます|いきます|đi|||こうきます,ぎきます,いけます|-|
+1|行|旅行|りょこう|du lịch|||りょうこう,りょぎょう,りょこ|-|
+1|行|行います|おこないます|tiến hành, tổ chức|||ぎょうないます,いきないます,おこなります|-|*
+1|来|来ます|きます|đến|||らいます,くます,こます|-|
+1|来|来年|らいねん|năm sau|||きねん,らいとし,れいねん|-|
+1|来|来週|らいしゅう|tuần sau|||きしゅう,らいしゅ,れいしゅう|-|
+2|国|国|くに|đất nước|||こく,ぐに,くにい|-|
+2|国|外国|がいこく|nước ngoài|||がいごく,そとこく,がいくに|-|
+2|国|外国人|がいこくじん|người nước ngoài|||がいこくにん,がいごくじん,そとこくじん|-|
+2|外|外|そと|bên ngoài|||がい,そど,そとう|-|
+2|外|外出|がいしゅつ|ra ngoài, đi ra ngoài|||がいで,そとで,がいしゅっ|-|
+2|外|海外|かいがい|hải ngoại, nước ngoài|||うみがい,かいそと,がいがい|-|*
+2|語|外国語|がいこくご|ngoại ngữ|||がいごくご,そとこくご,がいこご|-|
+2|語|英語|えいご|tiếng Anh|||えいこ,えご,えいごう|-|
+2|語|フランス語|フランスご|tiếng Pháp|||フランスこ,フランスがたり,フランスごう|-|
+2|語|中国語|ちゅうごくご|tiếng Trung|||ちゅうこくご,なかくにご,ちゅうごっご|-|
+2|気|天気|てんき|thời tiết|||でんき,てんけ,あまき|-|
+2|気|電気|でんき|điện; đèn điện|||てんき,でんけ,いなき|-|
+2|気|空気|くうき|không khí|||そらき,くき,くうけ|-|
+4|兄|兄|あに|anh trai (của mình)|||きょう,あね,おに|-|
+4|兄|お兄さん|おにいさん|anh trai (người khác; gọi anh)|||おあにさん,おにさん,おきょうさん|-|
+4|姉|姉|あね|chị gái (của mình)|||し,あに,あめ|-|
+4|姉|お姉さん|おねえさん|chị gái (người khác; gọi chị)|||おあねさん,おねさん,おしさん|-|
+4|弟|弟|おとうと|em trai|||おとと,だい,いもうと|-|
+4|弟|兄弟|きょうだい|anh chị em|||けいだい,あにおとうと,きょうてい|-|
+4|妹|妹|いもうと|em gái|||まい,いもと,おとうと|-|
+4|妹|姉妹|しまい|chị em gái|||あねいもうと,しまえ,じまい|-|*
+5|前|前|まえ|trước, phía trước|||ぜん,まい,さき|-|
+5|前|三年前|さんねんまえ|3 năm trước|||さんねんぜん,みねんまえ,さんとしまえ|-|
+5|前|前半|ぜんはん|nửa đầu|||まえはん,ぜんばん,まえなか|-|*
+5|立|立ちます|たちます|đứng|||りつます,だちます,たてます|-|
+5|立|役に立ちます|やくにたちます|có ích|||やくにだちます,えきにたちます,やくにりつます|-|
+5|立|国立|こくりつ|quốc lập|||こくりゅう,くにりつ,こくだち|-|
+5|名|名前|なまえ|tên|||めいまえ,なぜん,なまい|-|
+5|名|有名な|ゆうめいな|nổi tiếng|||ゆうみょうな,ゆうなな,ようめいな|-|
+5|名|名刺|めいし|danh thiếp|||なし,めいじ,みょうし|-|*
+3|仕|仕事|しごと|công việc|||しこと,じごと,しじ|-|
+3|事|食事|しょくじ|bữa ăn|||しょくこと,しょっじ,しょくし|-|
+3|事|大事な|だいじな|quan trọng|||おおじな,たいじな,だいことな|-|
+3|銀|銀行|ぎんこう|ngân hàng|||きんこう,ぎんぎょう,ぎんこ|-|
+3|銀|銀行口座|ぎんこうこうざ|tài khoản ngân hàng|||ぎんこうくちざ,ぎんこうこざ,きんこうこうざ|-|
+3|明|明るい|あかるい|sáng sủa; vui vẻ|||めいるい,あきるい,あかろい|-|
+3|明|明日|あした|ngày mai|||めいにち,あすた,あしだ|-|
+3|明|説明|せつめい|giải thích|||せつみょう,せつめ,ぜつめい|-|
+3|元|元気な|げんきな|khỏe mạnh|||がんきな,もときな,げんけな|-|
+3|元|地元|じもと|quê nhà, địa phương mình|||ちもと,じげん,ちげん|-|*`;
+
+const GROUP_NAMES = {"1": "Đi lại · trường lớp", "2": "Đất nước · ngôn ngữ", "4": "Gia đình", "5": "Thường dùng", "3": "Chỉ học từ (trên N5)"};
+
+const KANJI={};
+KRAW.trim().split("\n").forEach(l=>{const [k,hv,type,yomi,mn,ref]=l.split("|").map(s=>s.trim());KANJI[k]={k,hv,type,yomi,mn,ref};});
+const WORDS = RAW.trim().split("\n").map((l,i)=>{
+  const [g,k,w,r,vn,ph,phvn,dis,src,star]=l.split("|").map(s=>s.trim());
+  return {id:i,g,k,hv:KANJI[k].hv,w,r,vn,ph,phvn,dis:dis.split(","),src,star:star==="*"};
+});
+const GROUPS=[...new Set(WORDS.map(w=>w.g))];
+const GROUP_KANJI=Object.fromEntries(GROUPS.map(g=>[g,[...new Set(WORDS.filter(w=>w.g===g).map(w=>w.k))].join(" ")]));
+
+const KEY="nej1-u8-kanji-known";
+let known=new Set();
+try{known=new Set(JSON.parse(localStorage.getItem(KEY)||"[]"))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify([...known]))}catch(e){}};
+
+let mode="cards", dir="jv", qt="read", grp="all", onlyLearn=false, order=WORDS.map(w=>w.id), idx=0;
+const $=id=>document.getElementById(id);
+$("total").textContent=WORDS.length;
+$("totalK").textContent=Object.keys(KANJI).length;
+$("grpSel").innerHTML='<option value="all">Tất cả nhóm</option>'+GROUPS.map(g=>`<option value="${g}">${GROUP_NAMES[g]} · ${GROUP_KANJI[g]}</option>`).join("");
+
+const inScope=w=>(grp==="all"||w.g===grp);
+const deck=()=>order.map(i=>WORDS[i]).filter(inScope).filter(w=>!onlyLearn||!known.has(w.id));
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const el=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e;};
+const typeName=t=>t==="sau"?"Học đủ":"Chỉ học từ";
+const typeLabel=w=>typeName(KANJI[w.k].type);
+function wordNode(w,cls){const s=el("span",cls);if(w.star)s.append(el("span","star","*"));s.append(document.createTextNode(w.w));return s;}
+
+/* Cards */
+function renderCard(){
+  const d=deck(), card=$("card"), box=$("backBox");
+  card.classList.remove("flipped");
+  $("knownCount").textContent=`Đã thuộc ${known.size}/${WORDS.length}`;
+  if(!d.length){
+    $("frontTxt").className="big vn";$("frontTxt").textContent="Thuộc hết rồi!";$("frontPhr").textContent="";
+    box.innerHTML="";$("focusF").textContent="";$("focusB").textContent="";
+    $("pos").textContent="0 / 0";$("bar").style.width="100%";$("tagF").hidden=true;return;
+  }
+  if(idx>=d.length) idx=d.length-1; if(idx<0) idx=0;
+  const w=d[idx];
+  const focus=`${w.k} · ${w.hv} · ${typeLabel(w)}`;
+  $("focusF").textContent=dir==="jv"?focus:"";
+  $("focusB").textContent=focus;
+  const ft=$("frontTxt"); ft.innerHTML=""; ft.className="big jp";
+  if(dir==="jv"){ft.append(wordNode(w));}
+  else{if(w.star)ft.append(el("span","star","*"));ft.append(document.createTextNode(w.r));}
+  $("frontPhr").textContent=dir==="jv"?w.ph:"";
+  box.innerHTML="";
+  if(dir==="jv"){box.append(el("span","b-read",w.r),el("span","b-hv",w.hv),el("span","b-vn",w.vn));}
+  else{box.append(wordNode(w,"b-word"),el("span","b-hv",w.hv),el("span","b-vn",w.vn));}
+  if(w.star) box.append(el("span","b-note","* Từ mở rộng — chỉ cần nhận biết"));
+  $("tagF").hidden=!known.has(w.id);
+  $("pos").textContent=`${idx+1} / ${d.length}`;
+  $("bar").style.width=((idx+1)/d.length*100)+"%";
+}
+const flip=()=>{if(deck().length)$("card").classList.toggle("flipped")};
+const go=s=>{const n=deck().length;if(!n)return;
+  const c=$("card"); if(c.classList.contains("flipped")){c.classList.remove("flipped");setTimeout(()=>{idx=(idx+s+n)%n;renderCard();},220);}
+  else{idx=(idx+s+n)%n;renderCard();}};
+function mark(isKnown){
+  const d=deck(); if(!d.length) return; const w=d[idx];
+  isKnown?known.add(w.id):known.delete(w.id); save();
+  if(onlyLearn && isKnown){renderCard();} else go(1);
+}
+$("card").onclick=flip; $("prev").onclick=()=>go(-1); $("next").onclick=()=>go(1);
+$("mKnown").onclick=()=>mark(true); $("mLearn").onclick=()=>mark(false);
+$("shuffle").onclick=()=>{order=shuffle(order);idx=0;renderCard();};
+$("order").onclick=()=>{order=WORDS.map(w=>w.id);idx=0;renderCard();};
+$("reset").onclick=()=>{$("reset").hidden=true;$("resetConfirm").hidden=false;};
+$("resetNo").onclick=()=>{$("reset").hidden=false;$("resetConfirm").hidden=true;};
+$("resetYes").onclick=()=>{known.clear();save();$("reset").hidden=false;$("resetConfirm").hidden=true;renderAll();};
+
+/* Quiz
+   - Chọn cách đọc: nhiễu = cách đọc dễ nhầm soạn riêng cho từng từ; từ nhiều cách đọc có gợi ý ngữ cảnh
+   - Chọn nghĩa / Chọn Kanji: nhiễu ưu tiên cùng nhóm; bỏ các từ trùng mặt chữ hoặc trùng cách đọc */
+const QT={
+  read:{ask:w=>"Cách đọc của từ này là?"+(w.ph?` (${w.ph})`:""),p:w=>({t:w.w,c:"jp"}),a:w=>({t:w.r,c:"jp"})},
+  mean:{ask:()=>"Nghĩa của từ này là?",p:w=>({t:w.w,c:"jp"}),a:w=>({t:w.vn,c:"vn"})},
+  kanji:{ask:()=>"Viết bằng Kanji là?",p:w=>({t:w.r,c:"jp"}),a:w=>({t:w.w,c:"jp"})}
+};
+let qWord=null, answered=false, right=0, total=0;
+function newQuestion(){
+  const t=QT[qt];
+  const pool=deck().length?deck():WORDS.filter(inScope);
+  qWord=pool[Math.floor(Math.random()*pool.length)];
+  const correct=t.a(qWord).t;
+  let opts;
+  if(qt==="read"){
+    opts=shuffle([{ok:true,t:correct},...qWord.dis.filter(x=>x!==correct).slice(0,3).map(x=>({ok:false,t:x}))]).map(o=>({...o,c:"jp"}));
+  }else{
+    const seen=new Set([correct]);
+    const ok=w=>w.id!==qWord.id&&w.w!==qWord.w&&w.r!==qWord.r;
+    const cand=[...shuffle(WORDS.filter(w=>w.g===qWord.g&&ok(w))),...shuffle(WORDS.filter(w=>w.g!==qWord.g&&ok(w)))];
+    const others=[];
+    for(const w of cand){const v=t.a(w).t; if(!seen.has(v)){seen.add(v);others.push({ok:false,t:v,c:t.a(w).c});} if(others.length===3)break;}
+    opts=shuffle([{ok:true,t:correct,c:t.a(qWord).c},...others]);
+  }
+  $("qAsk").textContent=t.ask(qWord);
+  const p=t.p(qWord), q=$("qTxt"); q.className="big "+p.c; q.textContent=p.t;
+  $("opts").innerHTML="";
+  opts.forEach((o,i)=>{
+    const b=el("button","opt"); b.dataset.ok=o.ok;
+    b.append(el("kbd",null,String(i+1)),el("span",o.c,o.t));
+    b.onclick=()=>pick(b); $("opts").appendChild(b);
+  });
+  answered=false; $("qNext").hidden=true; $("qExplain").hidden=true;
+}
+function pick(btn){
+  if(answered) return; answered=true; total++;
+  const ok=btn.dataset.ok==="true"; if(ok) right++;
+  [...$("opts").children].forEach(b=>{if(b.dataset.ok==="true")b.classList.add("right");});
+  if(!ok) btn.classList.add("wrong");
+  $("score").textContent=`Đúng ${right} / ${total}`;
+  const x=$("qExplain"), K=KANJI[qWord.k]; x.innerHTML="";
+  x.append(el("span","jp",qWord.w+"　"),el("span","jp",qWord.r),document.createElement("br"),
+    el("span",null,`${qWord.k} ${qWord.hv} · ${qWord.vn}`));
+  if(K.mn) x.append(el("span","mn","Cách nhớ: "+K.mn));
+  x.hidden=false;
+  $("qNext").hidden=false; $("qNext").focus();
+}
+$("qNext").onclick=newQuestion;
+
+/* List */
+function renderList(){
+  const s=$("search").value.trim().toLowerCase();
+  const items=WORDS.filter(inScope).filter(w=>!s||[w.w,w.r,w.k,w.hv.toLowerCase(),w.vn.toLowerCase()].some(f=>f.includes(s))).filter(w=>!onlyLearn||!known.has(w.id));
+  const box=$("list"); box.innerHTML="";
+  if(!items.length){box.innerHTML='<div class="list"><div class="empty">Không có từ nào khớp. Thử từ khác nhé.</div></div>';return;}
+  GROUPS.forEach(g=>{
+    const its=items.filter(w=>w.g===g); if(!its.length) return;
+    const sec=el("div","grp"); const h=el("h2"); h.append(el("b",null,GROUP_KANJI[g]),document.createTextNode(GROUP_NAMES[g]));
+    const lst=el("div","list");
+    [...new Set(its.map(w=>w.k))].forEach(k=>{
+      const K=KANJI[k], kh=el("div","kh");
+      kh.append(el("span","k",k),el("span","hv",K.hv),el("span","yo",K.yomi));
+      lst.appendChild(kh);
+      its.filter(w=>w.k===k).forEach(w=>{
+        const r=el("div","row");
+        const a=el("div","w"); a.append(wordNode(w,"jp"),el("span","rd",w.r));
+        const m=el("div","m"); m.append(el("span","vn",w.vn));
+        const d=el("span","dot"+(known.has(w.id)?" k":"")); d.title=known.has(w.id)?"Đã thuộc":"Chưa thuộc";
+        r.append(a,m,d); lst.appendChild(r);
+      });
+    });
+    sec.append(h,lst); box.appendChild(sec);
+  });
+}
+$("search").oninput=renderList;
+
+/* Cách nhớ */
+function renderMemo(){
+  const box=$("memo"); box.innerHTML="";
+  const ks=[...new Set(WORDS.filter(inScope).map(w=>w.k))];
+  ks.forEach(k=>{
+    const K=KANJI[k], c=el("div","mcard");
+    c.append(el("div","mk-k",k));
+    const r=el("div"); const h=el("div","mk-h");
+    h.append(el("span","mk-hv",K.hv),el("span","pill"+(K.type==="sau"?"":" tu"),typeName(K.type)),el("span","mk-yo",K.yomi));
+    r.append(h);
+    if(K.mn) r.append(el("p","mk-mn",K.mn));
+    if(K.type!=="sau") r.append(el("p","mk-ref","Chỉ học từ — học thuộc cả từ; mẹo trên giúp nhận mặt chữ."));
+    const ws=el("div","mk-w");
+    WORDS.filter(w=>w.k===k).forEach(w=>{const s=el("span");s.append(wordNode(w,"jp"),document.createTextNode(w.r+" · "+w.vn));ws.append(s);});
+    r.append(ws); c.append(r); box.append(c);
+  });
+}
+
+function renderAll(){
+  document.querySelectorAll("[data-mode]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.mode===mode));
+  document.querySelectorAll("[data-dir]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.dir===dir));
+  document.querySelectorAll("[data-qt]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.qt===qt));
+  $("onlyLearn").setAttribute("aria-pressed",onlyLearn);
+  ["cards","memo","quiz","list"].forEach(m=>$("v-"+m).hidden=m!==mode);
+  if(mode==="cards") renderCard(); else if(mode==="memo") renderMemo(); else if(mode==="quiz") newQuestion(); else renderList();
+}
+document.querySelectorAll("[data-mode]").forEach(b=>b.onclick=()=>{mode=b.dataset.mode;renderAll();});
+document.querySelectorAll("[data-dir]").forEach(b=>b.onclick=()=>{dir=b.dataset.dir;renderAll();});
+document.querySelectorAll("[data-qt]").forEach(b=>b.onclick=()=>{qt=b.dataset.qt;renderAll();});
+$("grpSel").onchange=e=>{grp=e.target.value;idx=0;renderAll();};
+$("onlyLearn").onclick=()=>{onlyLearn=!onlyLearn;idx=0;renderAll();};
+
+document.addEventListener("keydown",e=>{
+  if(e.target.tagName==="INPUT"||e.target.tagName==="SELECT") return;
+  if(mode==="cards"){
+    if(e.code==="Space"){e.preventDefault();flip();}
+    else if(e.key==="ArrowRight") go(1);
+    else if(e.key==="ArrowLeft") go(-1);
+    else if(e.key==="1") mark(false);
+    else if(e.key==="2") mark(true);
+  } else if(mode==="quiz"){
+    const n=parseInt(e.key,10);
+    if(n>=1&&n<=4&&!answered){const b=$("opts").children[n-1];if(b)pick(b);}
+    else if((e.key==="Enter"||e.code==="Space")&&answered){e.preventDefault();newQuestion();}
+  }
+});
+renderAll();
+</script>
+</body>
+</html>
