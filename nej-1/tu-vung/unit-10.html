@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>NEJ 1 Unit 10 – きまり</title>
-<meta name="claude:search" content="Bộ flashcard từ vựng tiếng Nhật giáo trình NEJ 1, Unit 10 (Quy tắc · Chỉ dẫn). Các tab: động từ, danh · tính · phó từ, từ mở rộng. Lật thẻ, đánh dấu đã thuộc, trắc nghiệm chọn cách đọc, nghĩa hoặc Kanji, và tra danh sách theo từ loại.">
+<meta name="claude:search" content="Bộ flashcard từ vựng tiếng Nhật giáo trình NEJ 1, Unit 10 (Quy tắc · Chỉ dẫn). Các tab: động từ, danh · tính · phó từ, từ mở rộng. Lật thẻ từ để nhớ nghĩa kèm câu ví dụ có furigana, nghe phát âm, đánh dấu đã thuộc, trắc nghiệm chọn nghĩa, cách đọc hoặc Kanji, và tra danh sách theo từ loại.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -14,7 +14,7 @@
 :root{
   --paper:#EEF1EC; --surface:#FBFCF9; --ink:#1F3A5F; --ink-soft:#5A6B80;
   --line:#D3DACF; --known:#4F7A35; --known-bg:#E3EDDA; --learn:#8E3B5E; --learn-bg:#F3E2EA;
-  --card-back:#1F3A5F; --card-back-ink:#F4F7FB; --accent:#B5862A;
+  --card-back:#1F3A5F; --card-back-ink:#F4F7FB; --accent:#B5862A; --hl:#F2C66D; --hl-ink:#9A6B12;
   --jp:"Noto Sans JP","Hiragino Kaku Gothic ProN","Yu Gothic","Meiryo",sans-serif;
   --vn:"Noto Sans",Roboto,"Segoe UI",Arial,sans-serif;
 }
@@ -22,13 +22,13 @@
   :root:not([data-theme="light"]){
     --paper:#141A22; --surface:#1C2430; --ink:#DCE5F0; --ink-soft:#93A3B6;
     --line:#2C3746; --known:#9CC77E; --known-bg:#24331C; --learn:#E39BBB; --learn-bg:#3A2230;
-    --card-back:#C9D8EA; --card-back-ink:#14202E; --accent:#E2B860; color-scheme:dark;
+    --card-back:#C9D8EA; --card-back-ink:#14202E; --accent:#E2B860; --hl:#8A4F00; --hl-ink:#E2B860; color-scheme:dark;
   }
 }
 :root[data-theme="dark"]{
   --paper:#141A22; --surface:#1C2430; --ink:#DCE5F0; --ink-soft:#93A3B6;
   --line:#2C3746; --known:#9CC77E; --known-bg:#24331C; --learn:#E39BBB; --learn-bg:#3A2230;
-  --card-back:#C9D8EA; --card-back-ink:#14202E; --accent:#E2B860; color-scheme:dark;
+  --card-back:#C9D8EA; --card-back-ink:#14202E; --accent:#E2B860; --hl:#8A4F00; --hl-ink:#E2B860; color-scheme:dark;
 }
 *,*::before,*::after{box-sizing:border-box}
 html,body{margin:0}
@@ -56,7 +56,7 @@ select.chip{color:var(--ink);font-family:var(--vn);max-width:100%}
 .track{height:4px;background:var(--line);border-radius:4px;overflow:hidden;margin-bottom:16px}
 .track i{display:block;height:100%;background:var(--ink);transition:width .25s}
 .scene{perspective:1200px}
-.card{position:relative;width:100%;max-width:100%;aspect-ratio:16/10;min-height:320px;border:0;padding:0;background:none;transform-style:preserve-3d;transition:transform .5s cubic-bezier(.3,.7,.3,1)}
+.card{position:relative;width:100%;max-width:100%;aspect-ratio:16/10;min-height:340px;border:0;padding:0;background:none;transform-style:preserve-3d;transition:transform .5s cubic-bezier(.3,.7,.3,1)}
 .card.flipped{transform:rotateY(180deg)}
 .face{position:absolute;inset:0;border-radius:20px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:40px 20px 34px;backface-visibility:hidden;-webkit-backface-visibility:hidden;text-align:center}
 .front{background:var(--surface);border:1px solid var(--line);background-image:linear-gradient(var(--line) 1px,transparent 1px);background-size:100% 44px;background-position:0 22px}
@@ -66,13 +66,31 @@ select.chip{color:var(--ink);font-family:var(--vn);max-width:100%}
 .front .big,.front .phr{background:var(--surface)}
 .front .big.vn{font-size:clamp(1.3rem,5vw,2rem);max-width:30ch}
 .phr{font-family:var(--jp);font-weight:500;font-size:clamp(1rem,3.6vw,1.25rem);padding:2px 10px;color:var(--ink-soft)}
+.front .phr.rd{font-size:clamp(1.15rem,4.6vw,1.7rem);color:var(--ink);opacity:.72}
+.scene{position:relative}
+.say{position:absolute;right:14px;bottom:12px;z-index:3;display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:7px 12px;font-size:.84rem;font-weight:600}
+.say svg,.say-s svg{width:16px;height:16px;flex:none}
+.say-s{border:1px solid var(--line);background:var(--surface);color:var(--ink-soft);border-radius:999px;width:36px;height:36px;display:inline-grid;place-items:center;padding:0}
+.q-prompt .phr{display:block;margin-top:4px;font-size:clamp(1.05rem,4vw,1.4rem)}
+.q-explain .say-s{width:32px;height:32px;vertical-align:middle;margin-left:8px}
 .jp{font-family:var(--jp);font-weight:500}
 .vn{font-family:var(--vn);font-weight:600}
 .b-read{font-family:var(--jp);font-weight:500;font-size:clamp(1.5rem,6vw,2.3rem);line-height:1.25}
 .b-word{font-family:var(--jp);font-weight:500;font-size:clamp(2rem,8vw,3rem);line-height:1.25;word-break:break-word}
 .b-word.long{font-size:clamp(1.4rem,5.5vw,2.1rem)}
 .b-hv{font-size:.88rem;font-weight:700;letter-spacing:.08em;opacity:.78}
-.b-vn{font-size:clamp(1.05rem,3.6vw,1.3rem);font-weight:600;max-width:32ch}
+.b-vn{font-size:clamp(1.35rem,5.2vw,2rem);font-weight:700;line-height:1.3;max-width:24ch;text-wrap:balance}
+.b-vn.sm{font-size:clamp(1.05rem,3.6vw,1.3rem);font-weight:600;max-width:32ch}
+.ex{margin-top:12px;padding-top:12px;border-top:1px solid color-mix(in srgb,currentColor 22%,transparent);max-width:36em;width:100%;display:flex;flex-direction:column;align-items:center;gap:4px}
+.ex-jp{font-family:var(--jp);font-weight:500;font-size:clamp(1rem,3.8vw,1.2rem);line-height:2;display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:center}
+.ex-jp rt{font-size:.55em;font-weight:400;opacity:.85}
+.ex-vn{font-size:.86rem;opacity:.82}
+.back mark{background:none;color:var(--hl);font-weight:700}
+mark{background:none;color:var(--hl-ink);font-weight:700}
+.back .say-s{background:transparent;color:inherit;border-color:color-mix(in srgb,currentColor 35%,transparent);width:30px;height:30px}
+.row .m .ex-s{display:block;font-family:var(--jp);font-size:.86rem;line-height:1.9;color:var(--ink-soft);margin-top:2px}
+.row .m .ex-s rt{font-size:.55em}
+.q-explain .ex-jp{display:block;font-size:1rem;margin-top:6px}
 .b-easy{font-size:.8rem;opacity:.75;max-width:44ch}
 .face .sub{position:absolute;bottom:12px;left:16px;right:16px;font-size:.82rem;opacity:.72}
 .focus{position:absolute;top:14px;left:16px;font-size:.82rem;font-weight:500;color:var(--ink-soft);font-family:var(--jp)}
@@ -95,7 +113,7 @@ select.chip{color:var(--ink);font-family:var(--vn);max-width:100%}
 .q-prompt .big.long{font-size:clamp(1.3rem,5vw,1.9rem)}
 .q-prompt .big.vn{font-size:clamp(1.3rem,5vw,1.9rem)}
 .opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-@media (max-width:480px){.opts{grid-template-columns:1fr}}
+@media (max-width:480px){.opts{grid-template-columns:1fr}.card{aspect-ratio:auto;min-height:420px}.face{padding:40px 16px 52px}}
 .opt{border:1.5px solid var(--line);background:var(--surface);border-radius:14px;padding:14px;text-align:left;font-size:1.05rem;min-height:56px;display:flex;gap:10px;align-items:center;min-width:0}
 .opt span{min-width:0;word-break:break-word}
 .opt kbd{font-family:var(--vn);font-size:.74rem;border:1px solid var(--line);border-radius:6px;padding:1px 6px;color:var(--ink-soft)}
@@ -122,6 +140,7 @@ select.chip{color:var(--ink);font-family:var(--vn);max-width:100%}
 .dot.k{background:var(--known)}
 .empty{padding:24px;text-align:center;color:var(--ink-soft)}
 .src{font-size:.78rem;color:var(--ink-soft);text-align:center;margin-top:26px}
+.row.sp{grid-template-columns:minmax(0,1fr) minmax(0,1.4fr) auto auto}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -154,7 +173,7 @@ select.chip{color:var(--ink);font-family:var(--vn);max-width:100%}
   <section id="v-cards">
     <div class="bar">
       <div class="seg" role="group" aria-label="Mặt trước của thẻ">
-        <button data-dir="jv" aria-pressed="true">Từ → Đọc, nghĩa</button>
+        <button data-dir="jv" aria-pressed="true">Từ → Nghĩa</button>
         <button data-dir="vj" aria-pressed="false">Nghĩa → Từ</button>
       </div>
     </div>
@@ -162,9 +181,10 @@ select.chip{color:var(--ink);font-family:var(--vn);max-width:100%}
     <div class="track"><i id="bar"></i></div>
     <div class="scene">
       <button class="card" id="card" aria-label="Bấm để lật thẻ">
-        <div class="face front"><span class="focus" id="focusF"></span><span class="tag" id="tagF" hidden>Đã thuộc</span><span class="big" id="frontTxt"></span><span class="phr" id="frontPhr"></span><span class="sub">Bấm để lật</span></div>
+        <div class="face front"><span class="focus" id="focusF"></span><span class="tag" id="tagF" hidden>Đã thuộc</span><span class="big" id="frontTxt"></span><span class="phr rd" id="frontPhr"></span><span class="sub">Bấm để lật</span></div>
         <div class="face back"><span class="focus" id="focusB"></span><span id="backBox" style="display:flex;flex-direction:column;align-items:center;gap:6px"></span></div>
       </button>
+      <button class="say" id="sayCard" type="button" aria-label="Nghe phát âm" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/><path d="M19 6a8.5 8.5 0 0 1 0 12"/></svg>Nghe</button>
     </div>
     <div class="nav">
       <button class="round" id="prev" aria-label="Thẻ trước">‹</button>
@@ -180,16 +200,16 @@ select.chip{color:var(--ink);font-family:var(--vn);max-width:100%}
       <button class="link" id="reset">Xóa đánh dấu</button>
       <span id="resetConfirm" hidden><button class="link danger" id="resetYes">Xóa hết</button><button class="link" id="resetNo">Hủy</button></span>
     </div>
-    <p class="hint">Phím tắt: Space lật thẻ · ← → chuyển thẻ · 1 chưa thuộc · 2 đã thuộc</p>
+    <p class="hint">Phím tắt: Space lật thẻ · ← → chuyển thẻ · 1 chưa thuộc · 2 đã thuộc · P nghe phát âm · Trên điện thoại: vuốt trái/phải để chuyển thẻ</p>
   </section>
 
   <section id="v-quiz" hidden>
     <div class="seg q-type" role="group" aria-label="Dạng câu hỏi">
-      <button data-qt="read" aria-pressed="true">Chọn cách đọc</button>
-      <button data-qt="mean" aria-pressed="false">Chọn nghĩa</button>
+      <button data-qt="mean" aria-pressed="true">Chọn nghĩa</button>
+      <button data-qt="read" aria-pressed="false">Chọn cách đọc</button>
       <button data-qt="kanji" aria-pressed="false">Chọn Kanji</button>
     </div>
-    <div class="q-prompt"><p class="q-ask" id="qAsk"></p><span class="big" id="qTxt"></span></div>
+    <div class="q-prompt"><p class="q-ask" id="qAsk"></p><span class="big" id="qTxt"></span><span class="phr" id="qPhr"></span></div>
     <div class="opts" id="opts"></div>
     <div class="q-explain" id="qExplain" hidden></div>
     <div class="q-foot"><span id="score">Đúng 0 / 0</span><button class="primary" id="qNext" hidden>Câu tiếp</button></div>
@@ -200,19 +220,18 @@ select.chip{color:var(--ink);font-family:var(--vn);max-width:100%}
     <div id="list"></div>
   </section>
 
-  <p class="src">Nguồn: N5＿語彙リスト＿Điều chỉnh – sheet Unit 10-đã lọc · Từ loại phân loại bổ sung · Âm Hán Việt bổ sung để tham khảo</p>
 </div>
 
 <script>
 {
 /* Từ loại | Từ (漢字, trống nếu chỉ viết kana) | ことば | Hán Việt | Nghĩa | Cách đọc nhiễu (trắc nghiệm) */
-const RAWS = {"verb": "Động từ||あけます||mở (cửa, cửa sổ)|\nĐộng từ|閉めます|しめます|BẾ|đóng (cửa, cửa sổ)|じめます,へいめます,しまります\nĐộng từ||つけます（テレビを）||bật (ti vi, đèn)|\nĐộng từ|消します|けします|TIÊU|tắt (đèn, ti vi)|げします,しょうします,けすします\nĐộng từ|あげます（手を）|あげます（てを）|THỦ|giơ (tay)|あげます（しゅを）,あげます（ちを）,あげます（でを）\nĐộng từ||あげます（ブラインドを）||kéo lên (rèm)|\nĐộng từ||おろします（ブラインドを）||hạ xuống (rèm)|\nĐộng từ|入れます|いれます|NHẬP|bỏ vào, cho vào|はいれます,にゅうれます,いりれます\nĐộng từ|出します（水を）|だします（みずを）|XUẤT · THỦY|mở (nước), cho (nước) chảy ra|でします（みずを）,だします（すいを）,たします（みずを）\nĐộng từ|止めます|とめます|CHỈ|dừng, ngắt; khóa (vòi nước)|どめます,しめます,とまります\nĐộng từ||とります||lấy, cầm lấy|\nĐộng từ|とります（塩を）|とります（しおを）|DIÊM|lấy giúp, chuyển giúp (muối)|とります（えんを）,とります（しょを）,とります（じおを）\nĐộng từ|撮ります（写真を）|とります（しゃしんを）|TOÁT · TẢ CHÂN|chụp (ảnh)|とります（しゃっしんを）,とります（しゃじんを）,さつります（しゃしんを）\nĐộng từ|取ります（花を）|とります（はなを）|THỦ · HOA|hái (hoa)|とります（ばなを）,しゅります（はなを）,とります（かを）\nĐộng từ||かぶります（ぼうしを）||đội (mũ)|\nĐộng từ|脱ぎます|ぬぎます|THOÁT|cởi (quần áo, giày)|ぬきます,だつぎます,ぬいます\nĐộng từ|履きます|はきます|LÝ|mặc (quần), đi (giày)|ばきます,りきます,はぎます\nĐộng từ|歩きます|あるきます|BỘ|đi bộ|あゆきます,ほきます,あろきます\nĐộng từ|走ります|はしります|TẨU|chạy|ばしります,そうります,はじります\nĐộng từ|待ちます|まちます|ĐÃI|đợi, chờ|まじます,だいちます,まつます\nĐộng từ|言います|いいます|NGÔN|nói|ゆいます,げんいます,こといます\nĐộng từ|調べます|しらべます|ĐIỀU|tra cứu, tìm hiểu|じらべます,しらへます,ちょうべます\nĐộng từ|説明します|せつめいします|THUYẾT MINH|giải thích|せっめいします,せつみょうします,ぜつめいします\nĐộng từ|使います|つかいます|SỬ|sử dụng|づかいます,しかいます,つがいます\nĐộng từ|手伝います|てつだいます|THỦ TRUYỀN|giúp đỡ|てづたいます,てつたいます,しゅでんいます\nĐộng từ|電話（を）します|でんわ（を）します|ĐIỆN THOẠI|gọi điện thoại|てんわ（を）します,でんは（を）します,でんあ（を）します\nĐộng từ|連絡（を）します|れんらく（を）します|LIÊN LẠC|liên lạc|れんら（を）します,れいらく（を）します,れんがく（を）します\nĐộng từ|持って行きます|もっていきます|TRÌ · HÀNH|mang đi, mang theo|もってゆきます,じっていきます,もっていぎます\nĐộng từ|持って帰ります|もってかえります|TRÌ · QUY|mang về (nhà)|もってきります,じってかえります,もってがえります", "main": "Danh từ|声|こえ|THANH|tiếng, giọng nói|ごえ,こい,せい\nDanh từ|言葉|ことば|NGÔN DIỆP|từ ngữ, lời nói|ことは,げんば,こどば\nDanh từ|手|て|THỦ|tay|で,しゅ,た\nDanh từ|電子辞書|でんしじしょ|ĐIỆN TỬ TỪ THƯ|từ điển điện tử|てんしじしょ,でんしじしょう,でんじじしょ\nDanh từ|傘|かさ|TẢN|ô, dù|がさ,かざ,さん\nDanh từ|写真|しゃしん|TẢ CHÂN|ảnh, bức ảnh|しゃっしん,しゃじん,しやしん\nDanh từ|自分|じぶん|TỰ PHÂN|bản thân, mình|じふん,しぶん,じぶ\nDanh từ|他|ほか|THA|khác, cái khác|ほが,た,ぼか\nDanh từ||ペース||nhịp độ, tốc độ (đi)|\nDanh từ||ルール||luật, quy định, nội quy|\nDanh từ|お菓子|おかし|QUẢ TỬ|bánh kẹo|おがし,おかじ,おかこ\nDanh từ|塩|しお|DIÊM|muối|じお,しろ,えん\nDanh từ|醤油|しょうゆ|TƯƠNG DU|nước tương, xì dầu|しょゆ,しょうゆう,じょうゆ\nDanh từ|飲み物|のみもの|ẨM VẬT|đồ uống|のみぶつ,いんもの,のむもの\nDanh từ|雨具|あまぐ|VŨ CỤ|đồ đi mưa (áo mưa, ô…)|あめぐ,あまく,うぐ\nDanh từ||かばん||cặp, túi xách|\nDanh từ|長そで|ながそで|TRƯỜNG|(áo) dài tay|ちょうそで,ながぞで,なごそで\nDanh từ|帽子|ぼうし|MẠO TỬ|mũ, nón|ぼし,ほうし,ぼうじ\nDanh từ||スニーカー||giày thể thao|\nDanh từ||ズボン||quần (dài)|\nDanh từ|教室|きょうしつ|GIÁO THẤT|phòng học|きょしつ,きょうじつ,こうしつ\nDanh từ|ゴミ袋|ごみぶくろ|ĐẠI|túi rác|ごみふくろ,ごみたい,ごみぶろく\nDanh từ||ゴミ||rác|\nDanh từ|電気|でんき|ĐIỆN KHÍ|điện; đèn điện|てんき,でんぎ,でんけ\nDanh từ|窓|まど|SONG|cửa sổ|まと,そう,まどう\nDanh từ||ドア||cửa (ra vào)|\nDanh từ||エアコン||điều hòa|\nDanh từ||ブラインド||rèm cuốn, mành|\nTính từ|危ない|あぶない|NGUY|nguy hiểm|あふない,きない,あぶいない\nTính từ|安全な|あんぜんな|AN TOÀN|an toàn|あんせんな,やすぜんな,あんぜいな\nTính từ||だめな||không được, hỏng|\nPhó từ|必ず|かならず|TẤT|nhất định, chắc chắn|かなら,ひつず,がならず\nPhó từ||できるだけ||cố hết mức có thể|\nPhó từ||また||lại, lần nữa|\nPhó từ||ゆっくり||chậm, thong thả|\nHậu tố|～中|～ちゅう|TRUNG|trong khi đang ~ (VD: 授業中)|～なか,～じゅう,～ちゅ", "ext": "Danh từ||キャンディ||kẹo|\nDanh từ||コショー||hạt tiêu|\nDanh từ||ビスケット||bánh quy|\nDanh từ||ミネラルウォーター||nước khoáng|"};
+const RAWS = {"verb": "Động từ||あけます||mở (cửa, cửa sổ)||まどを {あけて}ください。|Hãy mở cửa sổ ra.\nĐộng từ|閉めます|しめます|BẾ|đóng (cửa, cửa sổ)|じめます,へいめます,しまります|ドアを {しめて}ください。|Hãy đóng cửa lại.\nĐộng từ||つけます（テレビを）||bật (ti vi, đèn)||電気[でんき]を {つけて}ください。|Hãy bật đèn lên.\nĐộng từ|消します|けします|TIÊU|tắt (đèn, ti vi)|げします,しょうします,けすします|エアコンを {消[け]して}ください。|Hãy tắt điều hòa đi.\nĐộng từ|あげます（手を）|あげます（てを）|THỦ|giơ (tay)|あげます（しゅを）,あげます（ちを）,あげます（でを）|{手[て]を あげて}ください。|Hãy giơ tay lên.\nĐộng từ||あげます（ブラインドを）||kéo lên (rèm)||{ブラインドを あげて}ください。|Hãy kéo rèm lên.\nĐộng từ||おろします（ブラインドを）||hạ xuống (rèm)||{ブラインドを おろして}ください。|Hãy hạ rèm xuống.\nĐộng từ|入れます|いれます|NHẬP|bỏ vào, cho vào|はいれます,にゅうれます,いりれます|ゴミは 自分[じぶん]の ゴミ袋[ぶくろ]に {入[い]れて}ください。|Hãy bỏ rác vào túi rác của mình.\nĐộng từ|出します（水を）|だします（みずを）|XUẤT · THỦY|mở (nước), cho (nước) chảy ra|でします（みずを）,だします（すいを）,たします（みずを）|{水[みず]を 出[だ]して}ください。|Hãy mở nước ra.\nĐộng từ|止めます|とめます|CHỈ|dừng, ngắt; khóa (vòi nước)|どめます,しめます,とまります|水[みず]を {止[と]めて}ください。|Hãy khóa nước lại.\nĐộng từ||とります||lấy, cầm lấy||ペンを {とって}ください。|Hãy lấy cây bút.\nĐộng từ|とります（塩を）|とります（しおを）|DIÊM|lấy giúp, chuyển giúp (muối)|とります（えんを）,とります（しょを）,とります（じおを）|すみません、{塩[しお]を とって}ください。|Xin lỗi, chuyển giúp tôi lọ muối.\nĐộng từ|撮ります（写真を）|とります（しゃしんを）|TOÁT · TẢ CHÂN|chụp (ảnh)|とります（しゃっしんを）,とります（しゃじんを）,さつります（しゃしんを）|山[やま]で {写真[しゃしん]を 撮[と]ります}。|Tôi chụp ảnh trên núi.\nĐộng từ|取ります（花を）|とります（はなを）|THỦ · HOA|hái (hoa)|とります（ばなを）,しゅります（はなを）,とります（かを）|山[やま]の {花[はな]を 取[と]って}は いけません。|Không được hái hoa trên núi.\nĐộng từ||かぶります（ぼうしを）||đội (mũ)||{ぼうしを かぶって}ください。|Hãy đội mũ vào.\nĐộng từ|脱ぎます|ぬぎます|THOÁT|cởi (quần áo, giày)|ぬきます,だつぎます,ぬいます|ここで くつを {脱[ぬ]いで}ください。|Hãy cởi giày ở đây.\nĐộng từ|履きます|はきます|LÝ|mặc (quần), đi (giày)|ばきます,りきます,はぎます|スニーカーを {はいて}ください。|Hãy đi giày thể thao.\nĐộng từ|歩きます|あるきます|BỘ|đi bộ|あゆきます,ほきます,あろきます|ゆっくり {歩[ある]いて}ください。|Hãy đi bộ chậm thôi.\nĐộng từ|走ります|はしります|TẨU|chạy|ばしります,そうります,はじります|山[やま]では {走[はし]って}は いけません。|Trên núi không được chạy.\nĐộng từ|待ちます|まちます|ĐÃI|đợi, chờ|まじます,だいちます,まつます|ちょっと {待[ま]って}ください。|Hãy đợi một chút.\nĐộng từ|言います|いいます|NGÔN|nói|ゆいます,げんいます,こといます|もう 一度[いちど] {言[い]って}ください。|Hãy nói lại một lần nữa.\nĐộng từ|調べます|しらべます|ĐIỀU|tra cứu, tìm hiểu|じらべます,しらへます,ちょうべます|辞書[じしょ]で {調[しら]べて}ください。|Hãy tra từ điển.\nĐộng từ|説明します|せつめいします|THUYẾT MINH|giải thích|せっめいします,せつみょうします,ぜつめいします|授業[じゅぎょう]の ルールを {説明[せつめい]します}。|Tôi sẽ giải thích nội quy giờ học.\nĐộng từ|使います|つかいます|SỬ|sử dụng|づかいます,しかいます,つがいます|電子辞書[でんしじしょ]を {使[つか]って}も いいです。|Được phép dùng từ điển điện tử.\nĐộng từ|手伝います|てつだいます|THỦ TRUYỀN|giúp đỡ|てづたいます,てつたいます,しゅでんいます|ちょっと {手伝[てつだ]って}ください。|Hãy giúp tôi một chút.\nĐộng từ|電話（を）します|でんわ（を）します|ĐIỆN THOẠI|gọi điện thoại|てんわ（を）します,でんは（を）します,でんあ（を）します|遅[おく]れる ときは、{電話[でんわ]を して}ください。|Khi đến muộn, hãy gọi điện.\nĐộng từ|連絡（を）します|れんらく（を）します|LIÊN LẠC|liên lạc|れんら（を）します,れいらく（を）します,れんがく（を）します|休[やす]む ときは、{連絡[れんらく]を して}ください。|Khi nghỉ học, hãy liên lạc.\nĐộng từ|持って行きます|もっていきます|TRÌ · HÀNH|mang đi, mang theo|もってゆきます,じっていきます,もっていぎます|雨具[あまぐ]を 必[かなら]ず {持[も]って行[い]って}ください。|Nhất định phải mang theo đồ đi mưa.\nĐộng từ|持って帰ります|もってかえります|TRÌ · QUY|mang về (nhà)|もってきります,じってかえります,もってがえります|ゴミは {持[も]って帰[かえ]って}ください。|Hãy mang rác về.", "main": "Danh từ|声|こえ|THANH|tiếng, giọng nói|ごえ,こい,せい|少[すこ]し 大[おお]きい {声[こえ]}で 話[はな]してください。|Hãy nói to hơn một chút.\nDanh từ|言葉|ことば|NGÔN DIỆP|từ ngữ, lời nói|ことは,げんば,こどば|この {言葉[ことば]}が 分[わ]かりません。|Tôi không hiểu từ này.\nDanh từ|手|て|THỦ|tay|で,しゅ,た|{手[て]}を あげてください。|Hãy giơ tay lên.\nDanh từ|電子辞書|でんしじしょ|ĐIỆN TỬ TỪ THƯ|từ điển điện tử|てんしじしょ,でんしじしょう,でんじじしょ|授業中[じゅぎょうちゅう]に {電子辞書[でんしじしょ]}を 使[つか]っても いいです。|Trong giờ học được dùng từ điển điện tử.\nDanh từ|傘|かさ|TẢN|ô, dù|がさ,かざ,さん|{かさ}を 持[も]って行[い]ってください。|Hãy mang theo ô.\nDanh từ|写真|しゃしん|TẢ CHÂN|ảnh, bức ảnh|しゃっしん,しゃじん,しやしん|山[やま]で {写真[しゃしん]}を 撮[と]ります。|Tôi chụp ảnh trên núi.\nDanh từ|自分|じぶん|TỰ PHÂN|bản thân, mình|じふん,しぶん,じぶ|ゴミは {自分[じぶん]}の ゴミ袋[ぶくろ]に 入[い]れてください。|Hãy bỏ rác vào túi rác của mình.\nDanh từ|他|ほか|THA|khác, cái khác|ほが,た,ぼか|{ほか}の 学生[がくせい]の 話[はなし]も 聞[き]いてください。|Hãy nghe cả các bạn khác nói.\nDanh từ||ペース||nhịp độ, tốc độ (đi)||同[おな]じ {ペース}で 歩[ある]いてください。|Hãy đi bộ cùng một nhịp độ.\nDanh từ||ルール||luật, quy định, nội quy||日本語[にほんご]の 授業[じゅぎょう]の {ルール}を 説明[せつめい]します。|Tôi sẽ giải thích nội quy giờ học tiếng Nhật.\nDanh từ|お菓子|おかし|QUẢ TỬ|bánh kẹo|おがし,おかじ,おかこ|好[す]きな {おかし}を 持[も]って行[い]ってください。|Hãy mang theo bánh kẹo mình thích.\nDanh từ|塩|しお|DIÊM|muối|じお,しろ,えん|{塩[しお]}を とってください。|Chuyển giúp tôi lọ muối.\nDanh từ|醤油|しょうゆ|TƯƠNG DU|nước tương, xì dầu|しょゆ,しょうゆう,じょうゆ|{しょうゆ}を とってください。|Chuyển giúp tôi chai nước tương.\nDanh từ|飲み物|のみもの|ẨM VẬT|đồ uống|のみぶつ,いんもの,のむもの|教室[きょうしつ]で {飲[の]み物[もの]}を 飲[の]んでは いけません。|Không được uống đồ uống trong lớp học.\nDanh từ|雨具|あまぐ|VŨ CỤ|đồ đi mưa (áo mưa, ô…)|あめぐ,あまく,うぐ|{雨具[あまぐ]}を 必[かなら]ず 持[も]って行[い]ってください。|Nhất định phải mang theo đồ đi mưa.\nDanh từ||かばん||cặp, túi xách||{かばん}は ここに 入[い]れてください。|Hãy để cặp vào đây.\nDanh từ|長そで|ながそで|TRƯỜNG|(áo) dài tay|ちょうそで,ながぞで,なごそで|{長[なが]そで}の シャツを 着[き]てください。|Hãy mặc áo dài tay.\nDanh từ|帽子|ぼうし|MẠO TỬ|mũ, nón|ぼし,ほうし,ぼうじ|{ぼうし}を かぶってください。|Hãy đội mũ vào.\nDanh từ||スニーカー||giày thể thao||{スニーカー}を はいてください。|Hãy đi giày thể thao.\nDanh từ||ズボン||quần (dài)||山[やま]では {ズボン}を はいてください。|Đi núi hãy mặc quần dài.\nDanh từ|教室|きょうしつ|GIÁO THẤT|phòng học|きょしつ,きょうじつ,こうしつ|{教室[きょうしつ]}で 飲[の]み物[もの]を 飲[の]んでは いけません。|Không được uống đồ uống trong lớp học.\nDanh từ|ゴミ袋|ごみぶくろ|ĐẠI|túi rác|ごみふくろ,ごみたい,ごみぶろく|ゴミは {ゴミ袋[ぶくろ]}に 入[い]れてください。|Hãy bỏ rác vào túi rác.\nDanh từ||ゴミ||rác||{ゴミ}は 持[も]って帰[かえ]ってください。|Hãy mang rác về.\nDanh từ|電気|でんき|ĐIỆN KHÍ|điện; đèn điện|てんき,でんぎ,でんけ|{電気[でんき]}を 消[け]してください。|Hãy tắt đèn đi.\nDanh từ|窓|まど|SONG|cửa sổ|まと,そう,まどう|{まど}を あけてください。|Hãy mở cửa sổ ra.\nDanh từ||ドア||cửa (ra vào)||{ドア}を しめてください。|Hãy đóng cửa lại.\nDanh từ||エアコン||điều hòa||{エアコン}を つけてください。|Hãy bật điều hòa lên.\nDanh từ||ブラインド||rèm cuốn, mành||{ブラインド}を おろしてください。|Hãy hạ rèm xuống.\nTính từ|危ない|あぶない|NGUY|nguy hiểm|あふない,きない,あぶいない|山[やま]で 走[はし]っては いけません。{危[あぶ]ない}です。|Không được chạy trên núi. Nguy hiểm.\nTính từ|安全な|あんぜんな|AN TOÀN|an toàn|あんせんな,やすぜんな,あんぜいな|{安全[あんぜん]で} 楽[たの]しい 山登[やまのぼ]りを しましょう。|Hãy leo núi an toàn và vui vẻ nhé.\nTính từ||だめな||không được, hỏng||ジーンズは {だめ}です。|Quần jean thì không được.\nPhó từ|必ず|かならず|TẤT|nhất định, chắc chắn|かなら,ひつず,がならず|雨具[あまぐ]を {必[かなら]ず} 持[も]って行[い]ってください。|Nhất định phải mang theo đồ đi mưa.\nPhó từ||できるだけ||cố hết mức có thể||{できるだけ}、日本語[にほんご]で 話[はな]してください。|Hãy cố gắng nói bằng tiếng Nhật hết mức có thể.\nPhó từ||また||lại, lần nữa||{また} 来[き]てください。|Hãy lại đến nhé.\nPhó từ||ゆっくり||chậm, thong thả||{ゆっくり} 話[はな]してください。|Hãy nói chậm thôi.\nHậu tố|～中|～ちゅう|TRUNG|trong khi đang ~, trong suốt ~|～なか,～じゅう,～ちゅ|授業[じゅぎょう]{中[ちゅう]}は 日本語[にほんご]で 話[はな]してください。|Trong giờ học hãy nói tiếng Nhật.", "ext": "Danh từ||キャンディ||kẹo|\nDanh từ||コショー||hạt tiêu|\nDanh từ||ビスケット||bánh quy|\nDanh từ||ミネラルウォーター||nước khoáng|"};
 const NOTES = {"ext": "Từ không bắt buộc học thuộc."};
 
 const JPG={"Động từ":"どうし","Danh từ":"めいし","Đại từ":"だいめいし","Tính từ":"けいようし","Phó từ":"ふくし","Liên từ":"せつぞくし","Lượng từ":"じょすうし","Hậu tố":"せつびご","Cụm từ":"ひょうげん","Chào hỏi":"あいさつ","Đếm ～本":"～ほん・ぼん・ぽん","Đếm ～杯":"～はい・ばい・ぱい","Thứ":"ようび","Thời gian":"じかんのことば","Tháng":"～がつ","Ngày":"～にち・～か","Thán từ":"かんどうし","Trợ từ":"じょし"};
 const parse=raw=>raw.trim().split("\n").map((l,i)=>{
-  const [g,k,r,hv,vn,dis]=l.split("|").map(s=>s.trim());
-  return {id:i,g,hasK:!!k,w:k||r,r,hv,vn,dis:dis?dis.split(","):[]};
+  const [g,k,r,hv,vn,dis,ex,exv]=l.split("|").map(s=>(s||"").trim());
+  return {id:i,g,hasK:!!k,w:k||r,r,hv,vn,dis:dis?dis.split(","):[],ex,exv};
 });
 const SETS={};for(const s in RAWS)SETS[s]=parse(RAWS[s]);
 const KEYBASE="nej1-u10-vocab";
@@ -220,7 +239,7 @@ const KNOWN={};
 for(const s in SETS){KNOWN[s]=new Set();try{KNOWN[s]=new Set(JSON.parse(localStorage.getItem(KEYBASE+"-"+s)||"[]"))}catch(e){}}
 
 let set="main", WORDS=SETS.main, GROUPS=[], known=KNOWN.main;
-let mode="cards", dir="jv", qt="read", grp="all", onlyLearn=false, order=[], idx=0;
+let mode="cards", dir="jv", qt="mean", grp="all", onlyLearn=false, order=[], idx=0;
 const save=()=>{try{localStorage.setItem(KEYBASE+"-"+set,JSON.stringify([...known]))}catch(e){}};
 const $=id=>document.getElementById(id);
 for(const s in SETS){const c=document.querySelector(`[data-set="${s}"] span`);if(c)c.textContent="· "+SETS[s].length;}
@@ -244,13 +263,38 @@ const el=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=
 const gLabel=w=>`${w.g}（${JPG[w.g]}）`;
 const isLong=t=>[...t].length>7;
 
+/* Phát âm — giọng đọc tiếng Nhật có sẵn của trình duyệt (đọc theo cách đọc kana) */
+const SPK=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/><path d="M19 6a8.5 8.5 0 0 1 0 12"/></svg>`;
+const canSay=(()=>{try{return "speechSynthesis" in window && typeof SpeechSynthesisUtterance!=="undefined";}catch(e){return false;}})();
+let jaVoice=null;
+const pickVoice=()=>{try{const vs=speechSynthesis.getVoices();jaVoice=vs.find(v=>/^ja/i.test(v.lang))||null;}catch(e){}};
+if(canSay){pickVoice();try{speechSynthesis.onvoiceschanged=pickVoice;}catch(e){}}
+const sayText=w=>w.r.split("／")[0].replace(/[～〜]/g,"").replace(/[（）()]/g," ").replace(/N(の)/g,"$1").trim();
+function say(w){
+  if(!canSay||!w) return;
+  try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(sayText(w));u.lang="ja-JP";if(jaVoice)u.voice=jaVoice;u.rate=.85;speechSynthesis.speak(u);}catch(e){}
+}
+const sayBtn=w=>{const b=el("button","say-s");b.type="button";b.innerHTML=SPK;b.setAttribute("aria-label","Nghe phát âm "+w.r);b.title="Nghe phát âm";b.onclick=e=>{e.stopPropagation();say(w);};return b;};
+
+/* Câu ví dụ: 漢字[かな] → furigana, {…} → từ đang học */
+const esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+const exHTML=s=>esc(s).replace(/([0-9０-９]*(?:・[0-9０-９]+)?[一-龯々〆ヶ]+)\[([^\]]+)\]/g,"<ruby>$1<rt>$2</rt></ruby>").replace(/\{/g,"<mark>").replace(/\}/g,"</mark>");
+const exKana=s=>s.replace(/([0-9０-９]*(?:・[0-9０-９]+)?[一-龯々〆ヶ]+)\[([^\]]+)\]/g,"$2").replace(/[{}\s]/g,"").replace(/^[AB]：/,"");
+function sayRaw(txt){if(!canSay)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(txt);u.lang="ja-JP";if(jaVoice)u.voice=jaVoice;u.rate=.85;speechSynthesis.speak(u);}catch(e){}}
+function exBlock(w,cls){
+  const box=el("div",cls||"ex"); if(!w.ex) return null;
+  const jp=el("span","ex-jp"); const s=el("span"); s.innerHTML=exHTML(w.ex); jp.append(s);
+  if(canSay){const b=el("button","say-s");b.type="button";b.innerHTML=SPK;b.setAttribute("aria-label","Nghe câu ví dụ");b.title="Nghe câu ví dụ";b.onclick=e=>{e.stopPropagation();sayRaw(exKana(w.ex));};jp.append(b);}
+  box.append(jp); if(w.exv) box.append(el("span","ex-vn",w.exv)); return box;
+}
+
 /* Cards */
 function renderCard(){
   const d=deck(), card=$("card"), box=$("backBox");
   card.classList.remove("flipped");
   $("knownCount").textContent=`Đã thuộc ${known.size}/${WORDS.length}`;
   if(!d.length){
-    $("frontTxt").className="big vn";$("frontTxt").textContent="Thuộc hết rồi!";$("frontPhr").textContent="";
+    $("frontTxt").className="big vn";$("frontTxt").textContent="Thuộc hết rồi!";$("frontPhr").textContent="";$("sayCard").hidden=true;
     box.innerHTML="";$("focusF").textContent="";$("focusB").textContent="";
     $("pos").textContent="0 / 0";$("bar").style.width="100%";$("tagF").hidden=true;return;
   }
@@ -258,17 +302,19 @@ function renderCard(){
   const w=d[idx];
   $("focusF").textContent=gLabel(w);
   $("focusB").textContent=gLabel(w);
-  $("frontPhr").textContent="";
+  $("frontPhr").textContent=(dir==="jv"&&w.hasK)?w.r:"";
+  $("sayCard").hidden=!canSay||dir!=="jv";
   if(dir==="jv"){$("frontTxt").className="big jp"+(isLong(w.w)?" long":"");$("frontTxt").textContent=w.w;}
   else{$("frontTxt").className="big vn";$("frontTxt").textContent=w.vn;}
   box.innerHTML="";
   if(dir==="jv"){
-    if(w.hasK){box.append(el("span","b-read",w.r),el("span","b-hv",w.hv));}
     box.append(el("span","b-vn",w.vn));
-    if(!w.hasK) box.append(el("span","b-easy","Từ này học bằng kana"));
+    if(w.hasK) box.append(el("span","b-hv",w.hv));
+    const ex=exBlock(w); if(ex) box.append(ex);
   }else{
     box.append(el("span","b-word"+(isLong(w.w)?" long":""),w.w));
     if(w.hasK) box.append(el("span","b-read",w.r),el("span","b-hv",w.hv));
+    const ex=exBlock(w); if(ex) box.append(ex);
   }
   $("tagF").hidden=!known.has(w.id);
   $("pos").textContent=`${idx+1} / ${d.length}`;
@@ -283,7 +329,12 @@ function mark(isKnown){
   isKnown?known.add(w.id):known.delete(w.id); save();
   if(onlyLearn && isKnown){renderCard();} else go(1);
 }
-$("card").onclick=flip; $("prev").onclick=()=>go(-1); $("next").onclick=()=>go(1);
+let swiped=false, tx=0, ty=0;
+$("card").addEventListener("touchstart",e=>{const p=e.changedTouches[0];tx=p.clientX;ty=p.clientY;swiped=false;},{passive:true});
+$("card").addEventListener("touchend",e=>{const p=e.changedTouches[0],dx=p.clientX-tx,dy=p.clientY-ty;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.5){swiped=true;go(dx<0?1:-1);}},{passive:true});
+$("card").onclick=()=>{if(swiped){swiped=false;return;}flip();};
+$("sayCard").onclick=e=>{e.stopPropagation();const d=deck();if(d.length)say(d[idx]);};
+$("prev").onclick=()=>go(-1); $("next").onclick=()=>go(1);
 $("mKnown").onclick=()=>mark(true); $("mLearn").onclick=()=>mark(false);
 $("shuffle").onclick=()=>{order=shuffle(order);idx=0;renderCard();};
 $("order").onclick=()=>{order=WORDS.map(w=>w.id);idx=0;renderCard();};
@@ -298,12 +349,15 @@ const QT={
   mean:{ok:()=>true,ask:w=>"Nghĩa của từ này là?",p:w=>({t:w.w,c:"jp"}),a:w=>({t:w.vn,c:"vn"})},
   kanji:{ok:w=>w.hasK,ask:()=>"Từ viết bằng Kanji đúng là?",p:w=>({t:w.vn,c:"vn"}),a:w=>({t:w.w,c:"jp"})}
 };
-let qWord=null, answered=false, right=0, total=0;
+let qWord=null, answered=false, right=0, total=0, qQueue=[], qKey="";
 function newQuestion(){
   const t=QT[qt];
   let pool=deck().filter(t.ok); if(!pool.length) pool=WORDS.filter(inScope).filter(t.ok); if(!pool.length) pool=WORDS.filter(t.ok);
-  if(!pool.length){$("qAsk").textContent="Bộ từ này không có từ viết bằng Kanji. Hãy chọn dạng “Chọn nghĩa”.";$("qTxt").textContent="";$("opts").innerHTML="";$("qExplain").hidden=true;$("qNext").hidden=true;return;}
-  qWord=pool[Math.floor(Math.random()*pool.length)];
+  if(!pool.length){$("qPhr").textContent="";$("qAsk").textContent="Bộ từ này không có từ viết bằng Kanji. Hãy chọn dạng “Chọn nghĩa”.";$("qTxt").textContent="";$("opts").innerHTML="";$("qExplain").hidden=true;$("qNext").hidden=true;return;}
+  const qk=[set,grp,qt,onlyLearn].join("|"), ids=new Set(pool.map(w=>w.id));
+  qQueue=qQueue.filter(i=>ids.has(i));
+  if(qk!==qKey||!qQueue.length){qKey=qk;qQueue=shuffle([...ids]);if(qQueue.length>1&&qWord&&qQueue[0]===qWord.id)qQueue.push(qQueue.shift());}
+  qWord=WORDS[qQueue.shift()];
   const correct=t.a(qWord).t;
   let opts;
   if(qt==="read"){
@@ -319,6 +373,7 @@ function newQuestion(){
   }
   $("qAsk").textContent=t.ask(qWord);
   const p=t.p(qWord), q=$("qTxt"); q.className="big "+p.c+(p.c==="jp"&&isLong(p.t)?" long":""); q.textContent=p.t;
+  $("qPhr").textContent=(qt==="mean"&&qWord.hasK)?qWord.r:"";
   $("opts").innerHTML="";
   opts.forEach((o,i)=>{
     const b=el("button","opt"); b.dataset.ok=o.ok;
@@ -329,13 +384,17 @@ function newQuestion(){
 }
 function pick(btn){
   if(answered) return; answered=true; total++;
-  const ok=btn.dataset.ok==="true"; if(ok) right++;
+  const ok=btn.dataset.ok==="true", wasKnown=known.has(qWord.id); if(ok) right++; else if(wasKnown){known.delete(qWord.id);save();}
   [...$("opts").children].forEach(b=>{if(b.dataset.ok==="true")b.classList.add("right");});
   if(!ok) btn.classList.add("wrong");
   $("score").textContent=`Đúng ${right} / ${total}`;
   const x=$("qExplain"); x.innerHTML="";
-  x.append(el("span","jp",qWord.w+(qWord.hasK?"　"+qWord.r:"")),document.createElement("br"),
+  x.append(el("span","jp",qWord.w+(qWord.hasK?"　"+qWord.r:"")));
+  if(canSay) x.append(sayBtn(qWord));
+  if(!ok&&wasKnown) x.append(el("span",null," · Đã chuyển về “Chưa thuộc”"));
+  x.append(document.createElement("br"),
     el("span",null,(qWord.hv?qWord.hv+" · ":"")+qWord.vn+" · "+qWord.g));
+  if(qWord.ex){const e=el("div");e.className="ex-jp";e.innerHTML=exHTML(qWord.ex);x.append(e,el("div","ex-vn",qWord.exv));}
   x.hidden=false;
   $("qNext").hidden=false; $("qNext").focus();
 }
@@ -355,8 +414,10 @@ function renderList(){
       const r=el("div","row");
       const a=el("div","w"); a.append(el("span","jp",w.w)); if(w.hasK) a.append(el("span","rd",w.r));
       const m=el("div","m"); if(w.hv) m.append(el("span","hv",w.hv)); m.append(el("span","vn",w.vn));
+      if(w.ex){const e=el("span","ex-s");e.innerHTML=exHTML(w.ex);m.append(e);}
       const d=el("span","dot"+(known.has(w.id)?" k":"")); d.title=known.has(w.id)?"Đã thuộc":"Chưa thuộc";
-      r.append(a,m,d); lst.appendChild(r);
+      if(canSay){r.classList.add("sp");r.append(a,m,sayBtn(w),d);} else r.append(a,m,d);
+      lst.appendChild(r);
     });
     sec.append(h,lst); box.appendChild(sec);
   });
@@ -390,6 +451,7 @@ document.addEventListener("keydown",e=>{
     else if(e.key==="ArrowLeft") go(-1);
     else if(e.key==="1") mark(false);
     else if(e.key==="2") mark(true);
+    else if(e.key==="p"||e.key==="P"){const d=deck();if(d.length&&canSay)say(d[idx]);}
   } else if(mode==="quiz"){
     const n=parseInt(e.key,10);
     if(n>=1&&n<=4&&!answered){const b=$("opts").children[n-1];if(b)pick(b);}
